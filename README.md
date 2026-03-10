@@ -1,73 +1,126 @@
-# React + TypeScript + Vite
+# 🎲 Sorteador de Números
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web para sortear números únicos dentro de um intervalo definido pelo usuário. Desenvolvida como projeto de estudo para praticar **TypeScript** com **React**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📋 Deploy
 
-## React Compiler
+Acesse o projeto em produção:
+**[sorteador-numeros-indol-ten.vercel.app](https://sorteador-numeros-indol-ten.vercel.app/)**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✨ Funcionalidades
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Definir valor **mínimo** e **máximo** do intervalo
+- Escolher a **quantidade** de números a sortear
+- Garante números **únicos** (sem repetição) no resultado
+- Opção para **ordenar** os resultados em ordem crescente
+- **Validações** de entrada com mensagens de erro amigáveis
+- Botão de **reset** para reiniciar o sorteio
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🛠️ Tecnologias
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Tecnologia | Versão | Uso |
+|---|---|---|
+| [React](https://react.dev/) | 19 | Biblioteca de UI |
+| [TypeScript](https://www.typescriptlang.org/) | 5.9 | Tipagem estática |
+| [Vite](https://vite.dev/) | 7 | Bundler e dev server |
+| [Tailwind CSS](https://tailwindcss.com/) | 4 | Estilização utilitária |
+| [shadcn/ui](https://ui.shadcn.com/) | — | Componentes de UI prontos |
+| [Lucide React](https://lucide.dev/) | — | Ícones |
+
+---
+
+## 📁 Estrutura do Projeto
+
+```
+src/
+├── App.tsx
+├── main.tsx
+├── components/
+│   ├── Sorteador/
+│   │   ├── Sorteador.tsx   # Componente raiz com toda a lógica de estado
+│   │   ├── Inputs.tsx      # Campos de mínimo, máximo e quantidade
+│   │   ├── Resultado.tsx   # Exibição dos números sorteados
+│   │   ├── Botoes.tsx      # Botões de sortear e resetar
+│   │   └── Options.tsx     # Opção de ordenação
+│   └── ui/                 # Componentes de UI reutilizáveis (shadcn/ui)
+│       ├── button.tsx
+│       ├── card.tsx
+│       ├── checkbox.tsx
+│       ├── field.tsx
+│       ├── input.tsx
+│       ├── label.tsx
+│       └── separator.tsx
+└── lib/
+    └── utils.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🚀 Como Executar
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Pré-requisitos
+
+- [Node.js](https://nodejs.org/) 18+
+- npm, yarn ou pnpm
+
+### Passos
+
+```bash
+# Clone o repositório
+git clone https://github.com/CrepaldiK/sorteador-numeros.git
+
+# Acesse a pasta do projeto
+cd sorteador-numeros
+
+# Instale as dependências
+npm install
+
+# Inicie o servidor de desenvolvimento
+npm run dev
 ```
+
+A aplicação estará disponível em `http://localhost:5173`.
+
+### Scripts disponíveis
+
+| Comando | Descrição |
+|---|---|
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Gera o build de produção |
+| `npm run preview` | Visualiza o build de produção localmente |
+| `npm run lint` | Executa o linter (ESLint) |
+
+---
+
+## 🧠 Conceitos Praticados
+
+Este projeto foi desenvolvido com foco em aprendizado. Os principais conceitos explorados foram:
+
+**TypeScript**
+- Tipagem de `props` de componentes com `interface`
+- Tipagem de estado com generics (`useState<number[] | string>`)
+- Tipagem de funções e callbacks (`(value: number) => void`)
+
+**React**
+- Gerenciamento de estado com `useState`
+- Composição de componentes
+- Passagem de estado e funções via props
+- Renderização condicional
+
+---
+
+## 📋 Regras de Validação
+
+| Condição | Mensagem de erro |
+|---|---|
+| Quantidade ≤ 0 | "A quantidade de números a sortear deve ser maior do que zero." |
+| Mínimo > Máximo | "O número mínimo não pode ser maior do que o número máximo." |
+| Quantidade > intervalo disponível | "A quantidade de números a sortear é maior do que o intervalo disponível." |
+
+---
